@@ -68,7 +68,16 @@ sorumlu olduğum kısımlar yer alıyor.
 - Model sınıfları (`models/classes.txt`): `kirmizi_balistik_fuze`, `kirmizi_f16`,
   `kirmizi_iha`, `kirmizi_helikopter`, `camgobegi_helikopter`, `camgobegi_f16`,
   `kirmizi_balon`
+- Eğitim: önceden eğitilmiş `yolo26m.pt` üzerinden, 640×640 görüntü boyutu, 150 epoch
+  (patience=30), batch 16; toplam yaklaşık 9000 görüntü. Betik: [training/train.py](training/train.py)
+  (`data.yaml` veri setiyle birlikte tutulduğu için repoda yok)
 - Eğitilen model: `models/best.pt` (TensorRT sürümü `tools/export_tensorrt.py` ile üretilir)
+- Sonuç: tüm sınıflarda **mAP@0.5 = 0.994** (sınıf bazında 0.991–0.995),
+  **F1 = 0.99** (güven eşiği 0.668). Grafikler: [docs/egitim/](docs/egitim/)
+
+| Precision–Recall | F1–Confidence |
+|---|---|
+| ![Precision-Recall](docs/egitim/precision_recall.png) | ![F1-Confidence](docs/egitim/f1_confidence.png) |
 
 ### 2. Sistem aşamalarındaki algoritmalar
 - Aşama geçişleri ve durum yönetimi: `control/phase_controller.py`
@@ -80,6 +89,8 @@ sorumlu olduğum kısımlar yer alıyor.
 ### 3. Arayüz tasarımı
 - PyQt5 operatör arayüzü: `ui.py`, `styles.py`
 - Görüntü çizimi: `vision/renderer.py`
+
+![Operatör arayüzü](docs/arayuz.png)
 
 ### 4. Hedef konumlarının gömülü sisteme gönderilmesi
 - Paket sözleşmesi: `communication/protocol.py`, [HABERLESME_PROTOKOLU.md](HABERLESME_PROTOKOLU.md)

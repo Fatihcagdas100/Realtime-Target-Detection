@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 configs/operator_settings.json
 configs/operator_settings.json.tmp
+runs/
