@@ -1,5 +1,3 @@
-# hss-dashboard
-
 HAVTEK KUŞKONMAZ takımının 2026 TEKNOFEST Çelikkubbe Hava Savunma Sistemleri yarışması için geliştirdiği sistemin arayüz tasarımı.
 
 ## Çalıştırma
