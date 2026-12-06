@@ -1,4 +1,23 @@
-HAVTEK KUŞKONMAZ takımının 2026 TEKNOFEST Çelikkubbe Hava Savunma Sistemleri yarışması için geliştirdiği sistemin arayüz tasarımı.
+# Realtime Target Detection
+
+HAVTEK KUŞKONMAZ takımının 2026 TEKNOFEST Çelikkubbe Hava Savunma Sistemleri
+yarışması için geliştirdiği, kameradan gerçek zamanlı hedef tespiti ve takibi yapan,
+tespit edilen hedefin konumunu gömülü kontrol kartına ileten hava savunma sistemidir.
+YOLO26m ile tespit, BoT-SORT ile takip, PyQt5 operatör arayüzü ve PC–MCU haberleşmesi
+bu repoda yer alır.
+
+## Sistem Akışı
+
+| Mod | Ne yapar |
+|---|---|
+| **Aşama-1** | Operatör namluyu klavye veya PS5 kolu ile manuel sürer. |
+| **Aşama-2** | Otonom. Önce dikeyde 35° referansa gelir, sonra yatayda 105–165° arasında 10°/sn tarama yapar. Balon görününce yavaşlar (7°/sn), 3 ölçümden 2'si uyumlu olursa takibe geçer, merkez kilidi 200 ms korunursa ateş isteği üretir. |
+| **Aşama-3** | Otonom. Camgöbeği hedefler dost, kırmızılar düşman sayılır; balon–hedef eşleştirmesi yapılır ve yalnız düşman hedefe eşleşen balon ateş adayı olur. |
+| **YTNK5** | Tek hedefi otonom takip eder, ateş komutu üretmez. |
+| **YTNK6** | Namluyu yalnız PS5 kolu ile sürer; hedef sınıflarını ve hedef–balon eşleşmesini gösterir, ateş üretmez. |
+
+Global lazer yetkisi varsayılan olarak kapalıdır; kapalıyken hiçbir modda `FIRE_REQUEST`
+gönderilmez. Ayrıntılar: [SAHA_TEST_PLANI.md](SAHA_TEST_PLANI.md), [ROADMAP.md](ROADMAP.md).
 
 ## Çalıştırma
 
@@ -53,6 +72,14 @@ kapalıyken manuel veya otonom hiçbir `FIRE_REQUEST` protokole çıkamaz.
 
 Otoritatif paket sözleşmesi: [HABERLESME_PROTOKOLU.md](HABERLESME_PROTOKOLU.md)
 
+## Testler
+
+```powershell
+python -m unittest discover -s tests
+```
+
+Mevcut 195 testin tamamı geçmektedir.
+
 ## Geliştirici Katkılarım
 
 Bu proje HAVTEK KUŞKONMAZ takımının TEKNOFEST 2026 Çelikkubbe Hava Savunma
@@ -72,6 +99,7 @@ sorumlu olduğum kısımlar yer alıyor.
   (patience=30), batch 16; toplam yaklaşık 9000 görüntü. Betik: [training/train.py](training/train.py)
   (`data.yaml` veri setiyle birlikte tutulduğu için repoda yok)
 - Eğitilen model: `models/best.pt` (TensorRT sürümü `tools/export_tensorrt.py` ile üretilir)
+- Eğitim ve doğrulama kümeleri, aynı çekim oturumundaki karelerin iki kümeye karışmaması için farklı çekim oturumlarından ayrıldı.
 - Sonuç: tüm sınıflarda **mAP@0.5 = 0.994** (sınıf bazında 0.991–0.995),
   **F1 = 0.99** (güven eşiği 0.668). Grafikler: [docs/egitim/](docs/egitim/)
 
