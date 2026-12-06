@@ -1,0 +1,24 @@
+# HAVTEK HSS Geliştirme Planı
+
+- [x] Nişangahı canlı kamera üzerinde üç tıklamanın medyanıyla kalibre et; ayarı kalıcı sakla.
+- [x] Nişangah, dijital zoom ve otonom takip için aynı çalışma-zamanı referans noktasını kullan.
+- [x] Kalman/gelecek-konum tahminini kaldır; seçilen bbox merkezini doğrudan kontrol hatasına çevir.
+- [x] PS5 çubuğunu deadzone dışında yalnız yön üreten sabit hızlı kontrol olarak doğrula.
+- [x] Manuel ve homing hızlarını derece/saniye tabanlı ortak parametrelerden üret.
+- [x] Homing yaklaşmasını normal manuel hızın %62,5'i, referansa dönüşü %100'ü yap.
+- [x] Mantıksal 135° referansı fiziksel 131°'ye eşle; mekanik 0° ve 270° uçlarını sabit tut.
+- [x] Tarama hızını hızlı `10°/s`, aday/yeniden edinim profilini `7°/s` yap.
+- [x] Adayı `2/3` ölçümle doğrula; kısa kayıpta `550 ms` yavaş yeniden edin, ateş edilmeden kaybolan hedefi tamamlanmış sayma.
+- [x] Balon–hedef eşleşmesini global bire bir yap ve kısa owner kaybında `200 ms` koru.
+- [x] Gürültülü karede sekizden fazla balon/hedef adayında üstel eşleştirmeyi çalıştırma; Aşama-3'ü eşleşmesiz güvenli bırak.
+- [x] Aşama-2 ve Aşama-3'te katı merkez kilidinden sonra owner deplasmanını izleyerek lazeri `1,5 sn` seviyeli sür.
+- [x] Tek karelik detection kayıplarında son gerçek TRACK ölçümünü en fazla `120 ms` koru.
+- [x] Global FIRE kapalıyken otonom atış FSM'ini başlatma; yetki iptalinde hedefi tamamlanmış sayma.
+- [x] Aktif atış penceresinde MCU `LASER_ON` telemetrisi görülmeden hedef kimliğini tamamlanmış sayma.
+- [x] Yasak alan kadranında 135° yönünü yukarı yerleştir ve 133–137° koridorunu seçime kapat.
+- [x] Arka taraftan dolaşan görsel seçimi iki firmware zone slotuna güvenli biçimde böl.
+- [x] Dört hareket ve dört ateş slotunun staging/ACK/commit aktarımını PC ve MCU'da doğrula.
+- [x] Harekete yasak bölgeleri rota sınırı, atışa yasak bölgeleri lazer interlock'u olarak testlerle doğrula.
+- [x] Dashboard testlerini ve tüm PlatformIO ortamlarını çalıştır.
+- [ ] Kamera, kart ve motorlarla saha regresyonu yap; dikey yük/tork ve yatay homing titreşimini ölç.
+- [ ] Çoklu çekirdeği yalnız ölçülen performans ihtiyacı varsa en son değerlendir.

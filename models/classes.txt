@@ -1,0 +1,7 @@
+kirmizi_balistik_fuze
+kirmizi_f16
+kirmizi_iha
+kirmizi_helikopter
+camgobegi_helikopter
+camgobegi_f16
+kirmizi_balon
